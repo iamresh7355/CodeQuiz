@@ -3,7 +3,7 @@
 // PART 1: JAVA AND PYTHON
 // ============================================
 
-const questionBank = {
+window.questionBank = {
 
     // ========================================
     // JAVA - EASY (20 QUESTIONS)
