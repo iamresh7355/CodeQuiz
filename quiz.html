@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeQuiz - Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <div class="logo">CodeQuiz</div>
+
+        <button type="button" id="quitBtn" class="logout-btn">
+            Quit Quiz
+        </button>
+    </header>
+
+    <main class="quiz-container">
+
+        <div class="quiz-header">
+
+            <div>
+                <h2 id="quizTitle">Programming Quiz</h2>
+                <p id="questionNumber">Question 1 / 20</p>
+            </div>
+
+            <div class="timer" id="timer">15:00</div>
+
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <section class="question-section">
+
+            <h3 class="question-text" id="questionText">
+                Loading question...
+            </h3>
+
+            <div class="options-container" id="optionsContainer">
+            </div>
+
+        </section>
+
+        <div class="quiz-navigation">
+
+            <button type="button" class="btn" id="prevBtn">
+                Previous
+            </button>
+
+            <button type="button" class="btn" id="nextBtn">
+                Next
+            </button>
+
+            <button type="button" class="btn" id="submitBtn"
+                style="display:none;">
+                Submit Quiz
+            </button>
+
+        </div>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        <p>© 2026 CodeQuiz | Learn. Practice. Improve.</p>
+    </footer>
+
+    <script src="js/questions.js"></script>
+    <script src="js/quiz.js"></script>
+
+    <script>
+        document.getElementById("quitBtn").addEventListener("click", function () {
+
+            if (confirm("Are you sure you want to quit this quiz?")) {
+                window.location.href = "dashboard.html";
+            }
+
+        });
+    </script>
+
+</body>
+</html>
