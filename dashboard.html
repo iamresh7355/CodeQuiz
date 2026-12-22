@@ -554,7 +554,7 @@
 
             // LATEST ATTEMPT FIRST
 
-            history.forEach(function (attempt, index) {
+            history.slice().reverse().forEach(function (attempt, index) {
 
                 const originalIndex = history.length - 1 - index;
 
