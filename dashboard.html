@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - CodeQuiz</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 
     <style>
         /* HISTORY SECTION */
@@ -450,54 +450,18 @@
 
         // FORMAT DATE: DD/MM/YYYY
 
-        function formatDate(dateValue) {
-    if (!dateValue || dateValue === "Date unavailable") {
-        return "Date unavailable";
-    }
+        function formatDate(dateString) {
+    const date = new Date(dateString);
 
-    const value = String(dateValue).trim();
+    const formattedDate = date.toLocaleDateString('en-GB');
+    const formattedTime = date.toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+    });
 
-    // ISO date format
-    if (/^\d{4}-\d{2}-\d{2}/.test(value)) {
-        const parts = value.substring(0, 10).split("-");
-        return `${parts[2]}/${parts[1]}/${parts[0]}`;
-    }
-
-    // Slash date format
-    const match = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-
-    if (match) {
-        let first = Number(match[1]);
-        let second = Number(match[2]);
-        let year = match[3];
-
-        // If first number is greater than 12, it is DD/MM/YYYY
-        if (first > 12) {
-            return `${String(first).padStart(2, "0")}/${String(second).padStart(2, "0")}/${year}`;
-        }
-
-        // If second number is greater than 12, it is MM/DD/YYYY
-        if (second > 12) {
-            return `${String(second).padStart(2, "0")}/${String(first).padStart(2, "0")}/${year}`;
-        }
-
-        // Ambiguous old dates: use browser date parsing
-        const parsedDate = new Date(value);
-
-        if (!isNaN(parsedDate.getTime())) {
-            return `${String(parsedDate.getDate()).padStart(2, "0")}/${String(parsedDate.getMonth() + 1).padStart(2, "0")}/${parsedDate.getFullYear()}`;
-        }
-    }
-
-    const date = new Date(value);
-
-    if (isNaN(date.getTime())) {
-        return value;
-    }
-
-    return `${String(date.getDate()).padStart(2, "0")}/${String(date.getMonth() + 1).padStart(2, "0")}/${date.getFullYear()}`;
+    return `${formattedDate} | Time: ${formattedTime}`;
 }
-
 
         // LOGOUT
 
