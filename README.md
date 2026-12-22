@@ -84,6 +84,17 @@ The main goal of CodeQuiz is to make programming practice easier, interactive, a
 
 **Amresh Chaubey**
 
+## 📸 Website Preview
+
+### Home Page
+![Home Page](home.png)
+
+### Dashboard
+![Dashboard](dashboard.png)
+
+### Quiz Page
+![Quiz Page](quiz.png)
+
 - GitHub: [iamresh7355](https://github.com/iamresh7355)
 - Project: [CodeQuiz Repository](https://github.com/iamresh7355/CodeQuiz)
 
